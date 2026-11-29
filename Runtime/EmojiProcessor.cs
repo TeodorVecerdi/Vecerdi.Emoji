@@ -4,7 +4,6 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using NeoSmart.Unicode;
 using Vecerdi.Emoji.Text;
-using Vecerdi.Logging;
 using NeoEmoji = NeoSmart.Unicode.Emoji;
 
 namespace Vecerdi.Emoji {
@@ -177,13 +176,11 @@ namespace Vecerdi.Emoji {
 
             // RULE 5: If the sequence starts with a flag (`🏳`) - could fall back to a generic flag or globe
             if ((codepoints.Count > 0 && codepoints[0].Value is 0x1F3F3) || IsFlag(codepoints)) {
-                Log.Debug($"Emoji sequence starts with flag, falling back to globe: {string.Concat(codepoints.Select(cp => cp.AsString()))}", EmojiLogging.Category);
                 return new EmojiFallbackResult("🌐", EmojiFallbackRule.Flag); // 🌐 Globe with meridians
             }
 
             // RULE 6: For ZWJ sequences not handled above, take the first emoji
             if (codepoints.Contains(Codepoints.ZWJ)) {
-                Log.Debug($"Emoji sequence contains ZWJ, taking first emoji. First codepoint: {codepoints[0].Value},{codepoints[0].Value:x},{codepoints[0].AsString()}, sequence: {string.Concat(codepoints.Select(cp => cp.AsString()))}", EmojiLogging.Category);
                 var firstEmojiEnd = codepoints.IndexOf(Codepoints.ZWJ);
                 if (firstEmojiEnd > 0) {
                     // Return just the first part before ZWJ

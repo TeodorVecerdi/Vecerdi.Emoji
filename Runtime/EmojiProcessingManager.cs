@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using Vecerdi.Logging;
 
 namespace Vecerdi.Emoji {
     public sealed class EmojiProcessingManager {
@@ -18,10 +17,8 @@ namespace Vecerdi.Emoji {
 
         private string? ProcessEmoji(string emoji) {
             var emojiCode = EmojiCode.FromLiteral(emoji);
-            Log.Debug($"Processing emoji {emoji} ({emojiCode})", EmojiLogging.Category);
 
             if (m_AvailableEmojis.Contains(emojiCode)) {
-                Log.Debug($"Final emoji {emoji} ({emojiCode})", EmojiLogging.Category);
                 return GetSpriteTagForEmoji(emoji);
             }
 
@@ -32,7 +29,6 @@ namespace Vecerdi.Emoji {
 
                 var emojis = EmojiProcessor.GetFallback(emoji);
                 if (!emojis.HasFallback) {
-                    Log.Debug($"No fallback emoji found for {emoji} ({emojiCode})", EmojiLogging.Category);
                     return null;
                 }
 
@@ -45,7 +41,6 @@ namespace Vecerdi.Emoji {
 
                 // Multiple emojis
                 Debug.Assert(emojis.Emojis is not null);
-                Log.Debug($"Fallback emoji {emoji} ({emojiCode}): {string.Join(", ", emojis.Emojis)}", EmojiLogging.Category);
 
                 // Apply appropriate formatting based on the rule
                 return emojis.Rule switch {
@@ -56,11 +51,9 @@ namespace Vecerdi.Emoji {
             }
 
             if (!m_AvailableEmojis.Contains(emojiCode) && emojiCode.Value.Contains('-')) {
-                Log.Debug($"Removing emoji {emoji} ({emojiCode})", EmojiLogging.Category);
                 return null;
             }
 
-            Log.Debug($"Final emoji {emoji} ({emojiCode})", EmojiLogging.Category);
             return GetSpriteTagForEmoji(emoji);
         }
 
