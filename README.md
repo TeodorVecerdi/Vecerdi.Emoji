@@ -14,7 +14,7 @@ This is currently intended to be used with TextMeshPro labels as it renders emoj
 
 ## Requirements
 
-- Tested with Unity 2022.3, 6000.0, and 6000.1
+- Unity 7, compiling scripts with MSBuild (its default). The projects are hand-written `Unity.Sdk` projects, not assembly definitions, so Unity 6 can't build them. Version 1.3.0 is the last for Unity 2022.3 to 6000.x.
 - TextMeshPro package for the included emoji packs and for the package to be useful as it assumes you intend to use it with TextMeshPro labels
 
 ## Installation
