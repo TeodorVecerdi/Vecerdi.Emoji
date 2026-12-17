@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Requires Unity 7, compiling with MSBuild (its default).** The assembly definitions are replaced by hand-written
   `Unity.Sdk` projects, one per assembly, each in a folder named after its assembly
   (`Vecerdi.Emoji/Vecerdi.Emoji.csproj`, which was `Runtime/`). Unity 6 is no longer supported.
+- Assembly definitions can reference the package's assemblies, and scripts outside any assembly definition see them, as before
+  the move to hand-written projects: the package's `Package.Build.targets` points Unity's generated projects at them.
 
 ## [1.3.0] - 2026-07-16
 
