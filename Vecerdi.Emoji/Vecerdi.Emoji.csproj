@@ -1,6 +1,7 @@
 <Project Sdk="Unity.Sdk">
     <PropertyGroup>
         <AssemblyName>Vecerdi.Emoji</AssemblyName>
+        <Nullable>enable</Nullable>
         <RootNamespace>Vecerdi.Emoji</RootNamespace>
     </PropertyGroup>
 
