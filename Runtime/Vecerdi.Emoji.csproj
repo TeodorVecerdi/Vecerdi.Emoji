@@ -1,0 +1,15 @@
+<Project Sdk="Unity.Sdk">
+    <PropertyGroup>
+        <AssemblyName>Vecerdi.Emoji</AssemblyName>
+        <RootNamespace>Vecerdi.Emoji</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
+        <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="NeoSmart.Unicode.dll" />
+    </ItemGroup>
+</Project>
