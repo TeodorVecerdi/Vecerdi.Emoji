@@ -50,5 +50,5 @@ public readonly struct EmojiFallbackResult {
     /// <summary>
     /// Creates an empty fallback result (no replacement found)
     /// </summary>
-    public static EmojiFallbackResult Empty { get; } = new(Array.Empty<string>(), EmojiFallbackRule.None);
+    public static EmojiFallbackResult Empty { get; } = new([], EmojiFallbackRule.None);
 }

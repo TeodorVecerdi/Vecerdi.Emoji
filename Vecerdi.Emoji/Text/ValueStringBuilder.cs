@@ -27,7 +27,7 @@ namespace Vecerdi.Emoji.Text {
         }
 
         public int Length {
-            get => m_Pos;
+            readonly get => m_Pos;
             set {
                 Debug.Assert(value >= 0);
                 Debug.Assert(value <= m_Chars.Length);
@@ -35,7 +35,7 @@ namespace Vecerdi.Emoji.Text {
             }
         }
 
-        public int Capacity => m_Chars.Length;
+        public readonly int Capacity => m_Chars.Length;
 
         public void EnsureCapacity(int capacity) {
             // This is not expected to be called this with negative capacity
@@ -52,7 +52,7 @@ namespace Vecerdi.Emoji.Text {
         /// This overload is pattern matched in the C# 7.3+ compiler so you can omit
         /// the explicit method call, and write eg "fixed (char* c = builder)"
         /// </summary>
-        public ref char GetPinnableReference() {
+        public readonly ref char GetPinnableReference() {
             return ref MemoryMarshal.GetReference(m_Chars);
         }
 
@@ -83,7 +83,7 @@ namespace Vecerdi.Emoji.Text {
         }
 
         /// <summary>Returns the underlying storage of the builder.</summary>
-        public Span<char> RawChars => m_Chars;
+        public readonly Span<char> RawChars => m_Chars;
 
         /// <summary>
         /// Returns a span around the contents of the builder.
@@ -98,15 +98,15 @@ namespace Vecerdi.Emoji.Text {
             return m_Chars[..m_Pos];
         }
 
-        public ReadOnlySpan<char> AsSpan() {
+        public readonly ReadOnlySpan<char> AsSpan() {
             return m_Chars[..m_Pos];
         }
 
-        public ReadOnlySpan<char> AsSpan(int start) {
-            return m_Chars.Slice(start, m_Pos - start);
+        public readonly ReadOnlySpan<char> AsSpan(int start) {
+            return m_Chars[start..m_Pos];
         }
 
-        public ReadOnlySpan<char> AsSpan(int start, int length) {
+        public readonly ReadOnlySpan<char> AsSpan(int start, int length) {
             return m_Chars.Slice(start, length);
         }
 
@@ -146,11 +146,7 @@ namespace Vecerdi.Emoji.Text {
 
             var remaining = m_Pos - index;
             m_Chars.Slice(index, remaining).CopyTo(m_Chars[(index + count)..]);
-            s
-#if !NET
-                .AsSpan()
-#endif
-                .CopyTo(m_Chars[index..]);
+            s.CopyTo(m_Chars[index..]);
             m_Pos += count;
         }
 
@@ -188,11 +184,7 @@ namespace Vecerdi.Emoji.Text {
                 Grow(s.Length);
             }
 
-            s
-#if !NET
-                .AsSpan()
-#endif
-                .CopyTo(m_Chars[pos..]);
+            s.CopyTo(m_Chars[pos..]);
             m_Pos += s.Length;
         }
 

@@ -73,7 +73,7 @@ namespace Vecerdi.Emoji {
                     ConsumeEmojiSequence(span, ref i);
                 }
 
-                var emoji = input.Substring(graphemeStart, i - graphemeStart);
+                var emoji = input[graphemeStart..i];
                 if (!NeoEmoji.IsEmoji(emoji))
                     continue; // suspected grapheme turned out not to be an emoji - stays in the verbatim run
 
@@ -208,9 +208,9 @@ namespace Vecerdi.Emoji {
             };
 
             if (!result.HasFallback)
-                return Array.Empty<string>();
+                return [];
 
-            return result.SingleEmoji is not null ? new[] { result.SingleEmoji } : result.Emojis!.ToArray();
+            return result.SingleEmoji is not null ? [result.SingleEmoji] : result.Emojis!.ToArray();
         }
 
         /// <summary>
